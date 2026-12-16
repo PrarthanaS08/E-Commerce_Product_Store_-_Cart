@@ -1,0 +1,30 @@
+E-Commerce Product Store & Cart
+1. Objective
+Build an interactive online storefront where users can browse products, filter by category or search term, add items to a slide-out shopping cart, adjust item quantities, and see real-time price totals. Submit three separate, properly linked files: index.html, style.css, and script.js.
+
+2. Technical Requirements
+Part A: HTML (Structure & Semantics)
+Use semantic layout tags (<header>, <nav>, <main>, <aside>, <article>) to structure the storefront.
+Create a Top Navigation Bar featuring:
+A store brand name/logo.
+A search input (<input type="search">) to filter products by name.
+A Cart Button displaying a live item-count badge (e.g., Cart (0)).
+Include a Category Filter Bar with buttons (e.g., All, Electronics, Clothing, Accessories).
+Create an empty Product Grid Container (<section id="product-grid">) where JavaScript will render product cards.
+Build a Slide-Out Cart Drawer (<aside id="cart-drawer">) containing a close button, a list container for added items, a subtotal display, and a "Clear Cart" or "Checkout" button.
+Part B: CSS (Layout & Styling)
+Use CSS Grid (grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))) so the product cards automatically wrap and adapt across desktop, tablet, and mobile screens without complex media queries.
+Style the Cart Drawer using position: fixed so it slides smoothly in and out from the right edge of the screen using CSS transform: translateX(...) and transition when JavaScript toggles an .open class.
+Ensure consistent card heights, clean image aspect ratios (object-fit: cover), and clear visual contrast on buttons and active filter tabs.
+Part C: JavaScript (Logic & Interactivity)
+Product Catalog Data: Store at least 8 products in an array of objects, each with an id, name, price, category, and image URL (students can use placeholder image URLs).
+Dynamic Rendering & Filtering: Render the product cards into the DOM using .map() or .forEach(). Combine the search input and category buttons so users can filter products smoothly in real time.
+Shopping Cart Logic:
+Maintain a separate cart array.
+When "Add to Cart" is clicked, check if the item already exists in the cart array: if it does, increment its quantity; if not, add it with quantity: 1.
+Allow users to increase (+), decrease (-), or remove items inside the cart drawer (removing the item completely if quantity drops to 0).
+Live Calculations: Automatically recalculate and update both the navbar item-count badge and the cart's total price (price * quantity) on every cart change.
+
+3. Bonus Challenges 
+Live API Integration: Instead of a hardcoded array, fetch real product data from a free public endpoint like the Fake Store API using fetch() and async/await, including a loading message while data arrives.
+Persistent Cart: Save the cart array in localStorage so items remain in the cart after a page refresh.
